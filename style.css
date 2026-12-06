@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f6ee;
+  --ink: #252b22;
+  --muted: #555d50;
+  --green: #294438;
+  --line: #d7d9cd;
+  --serif: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sans: system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  width: min(1100px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.catalog {
+  padding-top: 36px;
+  padding-bottom: 24px;
+}
+
+.course a { text-decoration: none; }
+.source:hover { text-decoration: underline; }
+
+.catalog-heading {
+  border-top: 2px solid var(--green);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 0 16px;
+}
+
+.catalog-heading h1 {
+  margin: 0;
+  font: 800 1.85rem/1.5 var(--serif);
+}
+
+.catalog-heading span { font-size: .875rem; color: var(--muted); }
+[id] { scroll-margin-top: 16px; }
+
+.course-group {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(130px, 21%) 1fr;
+}
+
+.course-group:last-child { border-bottom: 1px solid var(--line); }
+
+.course-group h2 {
+  margin: 21px 0 0;
+  font-size: .875rem;
+  color: var(--green);
+}
+
+.course {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 20px;
+  padding: 18px 0 19px;
+}
+
+.course + .course { border-top: 1px solid var(--line); }
+
+.course h3 {
+  margin: 0;
+  font: 750 1.3rem/1.5 var(--serif);
+}
+
+.course h3 span {
+  display: inline-block;
+  margin-left: .3em;
+  color: var(--green);
+  font: 1rem var(--sans);
+}
+
+.course h3 a:hover { color: var(--green); text-decoration: underline; }
+.course p { margin: 5px 0 0; color: var(--muted); font-size: .875rem; }
+.source { color: var(--green); font-size: .8125rem; padding: 8px 4px; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 40px); }
+  .catalog { padding-block: 20px; }
+  .course-group { grid-template-columns: 1fr; }
+  .course-group h2 { margin-top: 14px; }
+  .course { padding-block: 13px 14px; column-gap: 12px; }
+  .course h3 { font-size: 1.15rem; }
+}
